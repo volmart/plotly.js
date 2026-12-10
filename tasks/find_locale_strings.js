@@ -19,7 +19,7 @@ var noOutput = process.argv.indexOf('--no-output') !== -1;
 findLocaleStrings();
 
 function findLocaleStrings() {
-    glob(srcGlob).then(function(files) {
+    glob(srcGlob, { windowsPathsNoEscape: true }).then(function(files) {
         var dict = {};
         var hasTranslation = false;
         var maxLen = 0;

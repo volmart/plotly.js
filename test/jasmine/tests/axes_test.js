@@ -1299,7 +1299,7 @@ describe('Test axes', function() {
             expect(layoutOut.yaxis2.range).withContext('yaxis2 range').toEqual([0, 4]);
         });
 
-        it('should coerce *rangebreaks* container only on a date axis', function() {
+        it('should coerce *rangebreaks* container only on a date or linear axis', function() {
             var bounds = ['2020-01-10', '2020-01-11'];
             layoutIn = {
                 xaxis: {rangebreaks: [{bounds: bounds}], type: 'date'},
@@ -1314,8 +1314,10 @@ describe('Test axes', function() {
 
             expect(Array.isArray(layoutOut.xaxis.rangebreaks) && layoutOut.xaxis.rangebreaks.length)
                 .toBe(1, 'xaxis.rangebreaks is array of length 1');
-            expect(layoutOut.xaxis2.rangebreaks).toBeUndefined();
-            expect(layoutOut.xaxis3.rangebreaks).toBeUndefined();
+            expect(Array.isArray(layoutOut.xaxis2.rangebreaks) && layoutOut.xaxis2.rangebreaks.length)
+                .toBe(1, 'xaxis2.rangebreaks is array of length 1');
+            expect(Array.isArray(layoutOut.xaxis3.rangebreaks) && layoutOut.xaxis3.rangebreaks.length)
+                .toBe(1, 'xaxis3.rangebreaks is array of length 1');
             expect(layoutOut.xaxis4.rangebreaks).toBeUndefined();
             expect(layoutOut.xaxis5.rangebreaks).toBeUndefined();
             expect(layoutOut.xaxis6.rangebreaks).toBeUndefined();

@@ -762,7 +762,7 @@ axes.prepTicks = function(ax, opts) {
         }
 
         var visibleLength = Math.abs(rng[1] - rng[0]);
-        if(ax.rangebreaks) {
+        if(ax.type === 'linear' && ax.rangebreaks) {
             var lBreaks = 0;
             for(var i = 0; i < ax.rangebreaks.length; i++) {
                 var brk = ax.rangebreaks[i];
@@ -1332,7 +1332,7 @@ axes.calcTicks = function calcTicks(ax, opts) {
             fontSize = ax.tickfont ? ax.tickfont.size : 12;
         }
 
-        var labelSize = fontSize * 6;
+        var labelSize = ax.type === 'linear' && ax.rangebreaks ? fontSize * 6 : fontSize;
 
         var prevL = NaN;
         for(i = tickVals.length - 1; i > -1; i--) {
@@ -1345,7 +1345,7 @@ axes.calcTicks = function calcTicks(ax, opts) {
             tickVals[i].value = moveOutsideBreak(tickVals[i].value, ax);
 
             // remove tick that is moved out from hidden rangebreak because of it not nice position
-            if(tickVals[i].value !== origValue) {
+            if(ax.type === 'linear' && ax.rangebreaks && tickVals[i].value !== origValue) {
                 tickVals.splice(i, 1);
                 continue;
             }
